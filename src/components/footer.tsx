@@ -1,0 +1,61 @@
+import { Car, Facebook, Instagram, Twitter } from "lucide-react";
+import Link from "next/link";
+
+export function Footer() {
+  return (
+    <footer className="bg-secondary">
+      <div className="container py-12">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-4">
+          <div className="col-span-1 md:col-span-2">
+            <Link href="/" className="mb-4 flex items-center space-x-2">
+              <Car className="h-8 w-8 text-primary" />
+              <span className="text-2xl font-bold text-foreground">
+                Miami Wheels
+              </span>
+            </Link>
+            <p className="max-w-xs text-muted-foreground">
+              Your key to exploring Miami with style and comfort.
+            </p>
+          </div>
+          <div>
+            <h3 className="mb-4 font-semibold text-foreground">Quick Links</h3>
+            <ul className="space-y-2">
+              <li>
+                <a href="#featured-cars" className="text-muted-foreground hover:text-primary">
+                  Featured Cars
+                </a>
+              </li>
+              <li>
+                <a href="#testimonials" className="text-muted-foreground hover:text-primary">
+                  Testimonials
+                </a>
+              </li>
+              <li>
+                <a href="#ai-recommendations" className="text-muted-foreground hover:text-primary">
+                  AI Planner
+                </a>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h3 className="mb-4 font-semibold text-foreground">Connect</h3>
+            <div className="flex space-x-4">
+              <a href="#" className="text-muted-foreground hover:text-primary">
+                <Facebook />
+              </a>
+              <a href="#" className="text-muted-foreground hover:text-primary">
+                <Twitter />
+              </a>
+              <a href="#" className="text-muted-foreground hover:text-primary">
+                <Instagram />
+              </a>
+            </div>
+          </div>
+        </div>
+        <div className="mt-8 border-t pt-8 text-center text-sm text-muted-foreground">
+          <p>&copy; {new Date().getFullYear()} Miami Wheels. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+  );
+}

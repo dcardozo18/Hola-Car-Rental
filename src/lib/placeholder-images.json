@@ -1,3 +1,46 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "car1",
+      "description": "Luxury black sedan at sunset",
+      "imageUrl": "https://images.unsplash.com/photo-1751982998942-dce5c9f4c95d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxsdXh1cnklMjBzZWRhbnxlbnwwfHx8fDE3NjE1ODkwNDJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "luxury sedan"
+    },
+    {
+      "id": "car2",
+      "description": "Red sports convertible on a coastal road",
+      "imageUrl": "https://images.unsplash.com/photo-1524102724373-bcf6ed410592?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8c3BvcnRzJTIwY2FyfGVufDB8fHx8MTc2MTY0MjAxNnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "sports car"
+    },
+    {
+      "id": "car3",
+      "description": "White luxury SUV in a city",
+      "imageUrl": "https://images.unsplash.com/photo-1615908397724-6dc711db34a7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxsdXh1cnklMjBzdXZ8ZW58MHx8fHwxNzYxNjIxMTE4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "luxury suv"
+    },
+    {
+      "id": "car4",
+      "description": "Sleek silver coupe parked",
+      "imageUrl": "https://images.unsplash.com/photo-1471289549423-04adaecfa1f1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzaWx2ZXIlMjBjb3VwZXxlbnwwfHx8fDE3NjE1ODcxMDN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "silver coupe"
+    },
+    {
+      "id": "avatar1",
+      "description": "Customer avatar 1",
+      "imageUrl": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxwZXJzb24lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjE2NjU3ODF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person portrait"
+    },
+    {
+      "id": "avatar2",
+      "description": "Customer avatar 2",
+      "imageUrl": "https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHx3b21hbiUyMHNtaWxpbmd8ZW58MHx8fHwxNzYxNjc1NzM0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "woman smiling"
+    },
+    {
+      "id": "avatar3",
+      "description": "Customer avatar 3",
+      "imageUrl": "https://images.unsplash.com/photo-1728830990237-452ade78f96e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8bWFuJTIwZ2xhc3Nlc3xlbnwwfHx8fDE3NjE2MDQ1NzB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "man glasses"
+    }
+  ]
 }
