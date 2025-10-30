@@ -99,7 +99,7 @@ export function BookingForm() {
                 name="pickupLocation"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-white">Pick-up Location</FormLabel>
+                    <FormLabel className="text-foreground dark:text-primary-foreground">Pick-up Location</FormLabel>
                     <div className="relative">
                       <MapPin className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                       <FormControl>
@@ -116,7 +116,7 @@ export function BookingForm() {
                   name="dropoffLocation"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-white">Drop-off Location</FormLabel>
+                      <FormLabel className="text-foreground dark:text-primary-foreground">Drop-off Location</FormLabel>
                       <div className="relative">
                         <MapPin className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                         <FormControl>
@@ -137,7 +137,7 @@ export function BookingForm() {
                 name="pickupDate"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-white">Pick-up</FormLabel>
+                    <FormLabel className="text-foreground dark:text-primary-foreground">Pick-up</FormLabel>
                     <Popover>
                       <PopoverTrigger asChild>
                         <FormControl>
@@ -163,7 +163,7 @@ export function BookingForm() {
                 name="dropoffDate"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-white">Drop-off</FormLabel>
+                    <FormLabel className="text-foreground dark:text-primary-foreground">Drop-off</FormLabel>
                     <Popover>
                       <PopoverTrigger asChild>
                         <FormControl>
@@ -194,9 +194,9 @@ export function BookingForm() {
                   render={({ field }) => (
                     <FormItem className="flex flex-row items-center space-x-2 space-y-0 pt-2.5">
                       <FormControl>
-                        <Checkbox checked={field.value} onCheckedChange={field.onChange} className="border-white text-white" id="return-city-checkbox"/>
+                        <Checkbox checked={field.value} onCheckedChange={field.onChange} className="border-foreground/50 dark:border-primary-foreground" id="return-city-checkbox"/>
                       </FormControl>
-                      <label htmlFor="return-city-checkbox" className="text-sm font-medium leading-none text-white peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
+                      <label htmlFor="return-city-checkbox" className="text-sm font-medium leading-none text-foreground dark:text-primary-foreground peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
                         Return elsewhere
                       </label>
                     </FormItem>
