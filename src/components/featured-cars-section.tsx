@@ -56,14 +56,14 @@ export function FeaturedCarsSection() {
     <section id="featured-cars" className="py-16 md:py-24 bg-background">
       <div className="container">
         <div className="mb-12 text-center">
-          <h2 className="text-4xl font-bold tracking-tight">Featured Fleet</h2>
+          <h2 className="text-4xl font-bold tracking-tight">Our Vehicle Fleet</h2>
           <p className="mt-2 text-lg text-muted-foreground">
-            Choose from our curated selection of premium vehicles.
+            No matter what you're looking for, we have a car that will suit your needs.
           </p>
         </div>
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {cars.map(car => (
-            <Card key={car.id} className="flex flex-col overflow-hidden transition-transform duration-300 hover:scale-105 hover:shadow-xl">
+            <Card key={car.id} className="flex flex-col overflow-hidden transition-shadow duration-300 hover:shadow-primary/20 hover:shadow-lg bg-card border-border/50">
               <CardHeader className="p-0">
                 <div className="relative h-48 w-full">
                   {car.imageUrl && (
@@ -91,7 +91,7 @@ export function FeaturedCarsSection() {
                 </div>
               </CardContent>
               <CardFooter>
-                <Button className="w-full bg-accent hover:bg-accent/90 text-accent-foreground">Book Now</Button>
+                <Button className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-bold">Book Now</Button>
               </CardFooter>
             </Card>
           ))}

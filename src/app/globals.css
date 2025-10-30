@@ -4,7 +4,7 @@
 
 @layer base {
   :root {
-    --background: 0 0% 96.1%; /* #F5F5F5 */
+    --background: 0 0% 98%;
     --foreground: 240 10% 3.9%;
 
     --card: 0 0% 100%;
@@ -13,8 +13,8 @@
     --popover: 0 0% 100%;
     --popover-foreground: 240 10% 3.9%;
 
-    --primary: 272 76% 31%; /* #4A148C */
-    --primary-foreground: 0 0% 98%;
+    --primary: 74 90% 51%;
+    --primary-foreground: 240 10% 3.9%;
 
     --secondary: 0 0% 93%;
     --secondary-foreground: 240 5.9% 10%;
@@ -22,47 +22,47 @@
     --muted: 0 0% 90%;
     --muted-foreground: 240 3.8% 46.1%;
 
-    --accent: 28 100% 50%; /* #FF6F00 */
-    --accent-foreground: 0 0% 98%;
+    --accent: 74 90% 51%;
+    --accent-foreground: 240 10% 3.9%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
 
     --border: 0 0% 89.8%;
     --input: 0 0% 89.8%;
-    --ring: 272 76% 31%;
+    --ring: 74 90% 51%;
 
     --radius: 0.5rem;
   }
 
   .dark {
-    --background: 0 0% 20%; /* #333333 */
+    --background: 0 0% 8%;
     --foreground: 0 0% 98%;
 
-    --card: 0 0% 15%;
+    --card: 0 0% 12%;
     --card-foreground: 0 0% 98%;
 
-    --popover: 0 0% 15%;
+    --popover: 0 0% 12%;
     --popover-foreground: 0 0% 98%;
 
-    --primary: 272 76% 51%; /* Lighter purple for dark mode */
-    --primary-foreground: 0 0% 98%;
+    --primary: 74 90% 51%;
+    --primary-foreground: 240 10% 3.9%;
 
-    --secondary: 0 0% 25%;
+    --secondary: 0 0% 15%;
     --secondary-foreground: 0 0% 98%;
 
-    --muted: 0 0% 25%;
+    --muted: 0 0% 20%;
     --muted-foreground: 0 0% 63.9%;
 
-    --accent: 28 100% 50%; /* #FF6F00 */
-    --accent-foreground: 0 0% 98%;
+    --accent: 74 90% 51%;
+    --accent-foreground: 240 10% 3.9%;
 
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 0 0% 30%;
-    --input: 0 0% 30%;
-    --ring: 272 76% 51%;
+    --border: 0 0% 20%;
+    --input: 0 0% 18%;
+    --ring: 74 90% 51%;
   }
 }
 

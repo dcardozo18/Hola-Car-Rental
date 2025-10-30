@@ -15,7 +15,7 @@ const ThemeProviderContext = createContext<ThemeProviderState | undefined>(
 
 export function ThemeProvider({
   children,
-  defaultTheme = "system",
+  defaultTheme = "dark", // Changed default to dark
   storageKey = "vite-ui-theme",
   ...props
 }: {
@@ -34,7 +34,7 @@ export function ThemeProvider({
     const root = window.document.documentElement;
     root.classList.remove("light", "dark");
     
-    let systemTheme: Theme = 'light';
+    let systemTheme: Theme = 'dark'; // Default system to dark
     if(defaultTheme === 'system') {
         systemTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
     }
