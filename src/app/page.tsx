@@ -1,4 +1,4 @@
-import { AiRecommendationsSection } from '@/components/ai-recommendations-section';
+
 import { DealsSection } from '@/components/deals-section';
 import { FeaturedCarsSection } from '@/components/featured-cars-section';
 import { HeroSection } from '@/components/hero-section';
@@ -13,7 +13,6 @@ export default function Home() {
       <DealsSection />
       <PartnersSection />
       <TestimonialsSection />
-      <AiRecommendationsSection />
     </>
   );
 }
