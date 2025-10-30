@@ -26,7 +26,7 @@ export function HeroSection() {
         <p className="mt-4 max-w-2xl text-lg text-primary-foreground/80 [animation-delay:200ms] animate-fade-in-up md:text-xl">
           Experience the Magic City in style. Unforgettable journeys start here.
         </p>
-        <div id="booking-form" className="mt-8 w-full max-w-4xl [animation-delay:400ms] animate-fade-in-up">
+        <div id="booking-form" className="mt-8 w-full max-w-5xl [animation-delay:400ms] animate-fade-in-up">
           <BookingForm />
         </div>
       </div>
