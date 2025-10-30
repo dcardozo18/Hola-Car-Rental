@@ -41,6 +41,42 @@
       "description": "Customer avatar 3",
       "imageUrl": "https://images.unsplash.com/photo-1728830990237-452ade78f96e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8bWFuJTIwZ2xhc3Nlc3xlbnwwfHx8fDE3NjE2MDQ1NzB8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "man glasses"
+    },
+    {
+      "id": "car5",
+      "description": "White Tesla Model X",
+      "imageUrl": "https://images.unsplash.com/photo-1560378153-610148a452c6?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "imageHint": "tesla white"
+    },
+    {
+      "id": "car6",
+      "description": "Green Ford Mustang",
+      "imageUrl": "https://images.unsplash.com/photo-1552615494-35c363983a04?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "imageHint": "ford mustang"
+    },
+    {
+      "id": "car7",
+      "description": "Silver BMW i8 Sports Car",
+      "imageUrl": "https://images.unsplash.com/photo-1549221588-b5930e43594c?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "imageHint": "bmw sports"
+    },
+    {
+      "id": "car8",
+      "description": "Blue BMW M2",
+      "imageUrl": "https://images.unsplash.com/photo-1568605117036-5fe5e7185743?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "imageHint": "bmw blue"
+    },
+    {
+      "id": "car9",
+      "description": "White Mercedes-Benz GLC-Class",
+      "imageUrl": "https://images.unsplash.com/photo-1590407422972-5a3b8448386c?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "imageHint": "mercedes suv"
+    },
+    {
+      "id": "car10",
+      "description": "Gray Mercedes-Benz CLA-Class",
+      "imageUrl": "https://images.unsplash.com/photo-1589134753346-b1a82b958896?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "imageHint": "mercedes sedan"
     }
   ]
 }
