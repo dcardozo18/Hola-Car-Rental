@@ -77,6 +77,24 @@
       "description": "Gray Mercedes-Benz CLA-Class",
       "imageUrl": "https://images.unsplash.com/photo-1589134753346-b1a82b958896?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       "imageHint": "mercedes sedan"
+    },
+    {
+      "id": "car11",
+      "description": "Yellow Lamborghini Urus",
+      "imageUrl": "https://images.unsplash.com/photo-1583121274602-3e2820c69888?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "imageHint": "lamborghini suv"
+    },
+    {
+      "id": "car12",
+      "description": "White Rolls Royce Ghost",
+      "imageUrl": "https://images.unsplash.com/photo-1617469743788-a4548812b324?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "imageHint": "rolls royce"
+    },
+    {
+      "id": "car13",
+      "description": "Red Ferrari 488 Spider",
+      "imageUrl": "https://images.unsplash.com/photo-1596708233336-96a83935211b?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "imageHint": "ferrari red"
     }
   ]
 }

@@ -5,12 +5,13 @@ import Image from 'next/image';
 import {
   Card,
   CardContent,
+  CardFooter,
 } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { ArrowUpRight, Star } from 'lucide-react';
 import { useState } from 'react';
 import { cn } from '@/lib/utils';
-import { BmwLogo, FordLogo, MercedesLogo, TeslaLogo } from './logos';
+import { BmwLogo, FerrariLogo, FordLogo, LamborghiniLogo, MercedesLogo, RollsRoyceLogo, TeslaLogo } from './logos';
 
 const carData = [
   {
@@ -51,7 +52,7 @@ const carData = [
   },
   {
     id: 'car9',
-    name: 'Mercedes-Benz GLC-Class',
+    name: 'Mercedes-Benz GLC',
     price: 259,
     seats: 5,
     rating: 4.9,
@@ -60,12 +61,39 @@ const carData = [
   },
   {
     id: 'car10',
-    name: 'Mercedes-Benz Classe CLA',
+    name: 'Mercedes-Benz CLA',
     price: 259,
     seats: 5,
     rating: 4.9,
     category: 'Coupe',
     logo: <MercedesLogo className="h-8 w-8" />,
+  },
+  {
+    id: 'car11',
+    name: 'Lamborghini Urus',
+    price: 499,
+    seats: 5,
+    rating: 5.0,
+    category: 'SUV',
+    logo: <LamborghiniLogo className="h-8 w-8" />,
+  },
+  {
+    id: 'car12',
+    name: 'Rolls Royce Ghost',
+    price: 899,
+    seats: 4,
+    rating: 5.0,
+    category: 'Luxury',
+    logo: <RollsRoyceLogo className="h-8 w-8" />,
+  },
+    {
+    id: 'car13',
+    name: 'Ferrari 488 Spider',
+    price: 799,
+    seats: 2,
+    rating: 5.0,
+    category: 'Supercar',
+    logo: <FerrariLogo className="h-8 w-8" />,
   },
 ];
 
@@ -116,17 +144,13 @@ export function FeaturedCarsSection() {
         </div>
 
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          {filteredCars.slice(0,6).map(car => (
+          {filteredCars.map(car => (
             <Card key={car.id} className="flex flex-col overflow-hidden rounded-2xl bg-card border border-white/10 p-5 group">
-                {/* Card Header */}
                 <div className="flex items-center justify-between mb-4">
                     <div className="flex items-center gap-3">
                         {car.logo}
                         <h3 className="font-semibold text-lg">{car.name}</h3>
                     </div>
-                    <Button variant="ghost" size="icon" className="rounded-full bg-white/5 h-9 w-9 group-hover:bg-primary group-hover:text-black transition-colors">
-                        <ArrowUpRight size={16} />
-                    </Button>
                 </div>
 
               <CardContent className="p-0 flex-grow space-y-4">
@@ -142,36 +166,30 @@ export function FeaturedCarsSection() {
                   )}
                   <div className="absolute top-2 right-2 flex">
                     <div className="relative h-8 w-8 rounded-full overflow-hidden border-2 border-background bg-muted-foreground">
-                        <Image src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="car view" layout="fill" objectFit="cover"/>
+                        <Image src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="car view" fill objectFit="cover"/>
                     </div>
                     <div className="relative h-8 w-8 -ml-3 rounded-full overflow-hidden border-2 border-background bg-muted-foreground">
-                        <Image src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="car view" layout="fill" objectFit="cover"/>
+                        <Image src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="car view" fill objectFit="cover"/>
                     </div>
                     <div className="relative h-8 w-8 -ml-3 rounded-full overflow-hidden border-2 border-background bg-black/50 flex items-center justify-center text-xs font-bold text-white">
                         +4
                     </div>
                   </div>
                 </div>
-
-                <div className="flex justify-between items-center mt-4">
-                    <div>
-                        <p className="text-sm text-muted-foreground">Start from</p>
-                         <div className="text-xl font-bold text-foreground">
-                            ${car.price}<span className="text-sm font-normal text-muted-foreground">/Day</span>
-                        </div>
-                    </div>
-                    <div className="flex items-center gap-4 text-muted-foreground">
-                        <div className="flex items-center gap-1">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-sofa"><path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3"/><path d="M2 11h20"/><path d="M3 11v5a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5"/><path d="M4 18v-2"/><path d="M20 18v-2"/></svg>
-                            <span className="text-sm">{car.seats}</span>
-                        </div>
-                         <div className="flex items-center gap-1">
-                            <Star size={16} className="text-primary fill-primary"/>
-                            <span className="text-sm">{car.rating}</span>
-                        </div>
-                    </div>
-                </div>
               </CardContent>
+                <CardFooter className="p-0 pt-4">
+                    <div className="flex justify-between items-center w-full">
+                        <div>
+                            <p className="text-sm text-muted-foreground">Start from</p>
+                            <div className="text-xl font-bold text-foreground">
+                                ${car.price}<span className="text-sm font-normal text-muted-foreground">/Day</span>
+                            </div>
+                        </div>
+                        <Button variant="outline" className="rounded-full border-primary/50 text-base h-10 px-6 hover:bg-primary/10 hover:text-primary">
+                            Details
+                        </Button>
+                    </div>
+                </CardFooter>
             </Card>
           ))}
         </div>
