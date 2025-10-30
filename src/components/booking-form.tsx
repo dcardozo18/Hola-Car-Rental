@@ -5,7 +5,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import * as z from "zod";
 import { format } from "date-fns";
-import { CalendarIcon, MapPin, Search } from "lucide-react";
+import { CalendarIcon, MapPin } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -25,40 +25,16 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { useToast } from "@/hooks/use-toast";
-import { Checkbox } from "./ui/checkbox";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./ui/select";
+import { Switch } from "@/components/ui/switch";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 
 const formSchema = z.object({
-  pickupLocation: z.string().min(2, {
-    message: "Location must be at least 2 characters.",
-  }),
-  pickupDate: z.date({
-    required_error: "A pick-up date is required.",
-  }),
-  pickupTime: z.string({
-    required_error: "A pick-up time is required.",
-  }),
-  dropoffDate: z.date({
-    required_error: "A drop-off date is required.",
-  }),
-  dropoffTime: z.string({
-    required_error: "A drop-off time is required.",
-  }),
-  returnInOtherCity: z.boolean().default(false),
-  dropoffLocation: z.string().optional(),
-}).refine(data => {
-  if (data.returnInOtherCity) {
-    return !!data.dropoffLocation && data.dropoffLocation.length >= 2;
-  }
-  return true;
-}, {
-  message: "Drop-off location must be at least 2 characters.",
-  path: ["dropoffLocation"],
-});
-
-const timeOptions = Array.from({ length: 24 }, (_, i) => {
-    const hour = i.toString().padStart(2, '0');
-    return `${hour}:00`;
+  filter: z.enum(["with-driver", "without-driver"]).default("without-driver"),
+  roundTrip: z.boolean().default(true),
+  departureLocation: z.string().min(2, "Departure location is required."),
+  returnLocation: z.string().min(2, "Return location is required."),
+  pickupDate: z.date({ required_error: "A pick-up date is required." }),
+  returnDate: z.date({ required_error: "A return date is required." }),
 });
 
 export function BookingForm() {
@@ -66,18 +42,17 @@ export function BookingForm() {
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      pickupLocation: "Miami International Airport",
+      filter: "without-driver",
+      roundTrip: true,
+      departureLocation: "Miami, FL",
+      returnLocation: "Miami, FL",
       pickupDate: new Date(),
-      pickupTime: "10:00",
-      dropoffDate: new Date(new Date().setDate(new Date().getDate() + 3)),
-      dropoffTime: "10:00",
-      returnInOtherCity: false,
-      dropoffLocation: "",
+      returnDate: new Date(new Date().setDate(new Date().getDate() + 3)),
     },
   });
 
-  const returnInOtherCity = form.watch("returnInOtherCity");
-
+  const roundTrip = form.watch("roundTrip");
+  
   function onSubmit(values: z.infer<typeof formSchema>) {
     toast({
       title: "Searching for cars...",
@@ -87,126 +62,152 @@ export function BookingForm() {
   }
 
   return (
-    <div className="rounded-lg border bg-card/80 p-4 shadow-2xl backdrop-blur-sm md:p-6">
+    <div className="rounded-2xl border border-white/10 bg-black/50 p-6 shadow-2xl backdrop-blur-lg">
       <Form {...form}>
-        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-          <div className="grid grid-cols-1 items-end gap-4 lg:grid-cols-12">
-            
-            <div className={cn("grid gap-4 lg:col-span-4", returnInOtherCity ? "grid-cols-2" : "grid-cols-1")}>
-              <FormField
-                control={form.control}
-                name="pickupLocation"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel className="text-foreground">Pick-up Location</FormLabel>
-                    <div className="relative">
-                      <MapPin className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-                      <FormControl>
-                        <Input placeholder="City or airport" {...field} className="pl-9 bg-input" />
-                      </FormControl>
-                    </div>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              {returnInOtherCity && (
-                <FormField
-                  control={form.control}
-                  name="dropoffLocation"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="text-foreground">Drop-off Location</FormLabel>
-                      <div className="relative">
-                        <MapPin className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <FormField
+              control={form.control}
+              name="filter"
+              render={({ field }) => (
+                <FormItem className="flex items-center gap-4 space-y-0">
+                  <FormLabel className="text-sm font-medium text-white/80">Filter:</FormLabel>
+                  <FormControl>
+                    <RadioGroup
+                      onValueChange={field.onChange}
+                      defaultValue={field.value}
+                      className="flex items-center gap-2"
+                    >
+                      <FormItem className="relative">
                         <FormControl>
-                          <Input placeholder="Return city" {...field} className="pl-9 bg-input" />
+                          <RadioGroupItem value="with-driver" id="with-driver" className="sr-only"/>
                         </FormControl>
-                      </div>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
+                        <FormLabel htmlFor="with-driver"
+                          className={cn("cursor-pointer rounded-full border border-primary/50 px-4 py-1.5 text-sm transition-colors",
+                          field.value === 'with-driver' ? 'bg-primary text-black font-semibold' : 'text-white/80 hover:bg-white/10')}>
+                          With Driver
+                        </FormLabel>
+                      </FormItem>
+                      <FormItem>
+                        <FormControl>
+                          <RadioGroupItem value="without-driver" id="without-driver" className="sr-only"/>
+                        </FormControl>
+                        <FormLabel htmlFor="without-driver"
+                          className={cn("cursor-pointer rounded-full border border-transparent px-4 py-1.5 text-sm transition-colors",
+                          field.value === 'without-driver' ? 'bg-primary text-black font-semibold' : 'text-white/80 hover:bg-white/10')}>
+                          Without Driver
+                        </FormLabel>
+                      </FormItem>
+                    </RadioGroup>
+                  </FormControl>
+                </FormItem>
               )}
-            </div>
+            />
+            <FormField
+              control={form.control}
+              name="roundTrip"
+              render={({ field }) => (
+                <FormItem className="flex items-center gap-3 space-y-0">
+                  <FormLabel htmlFor="round-trip" className="text-sm font-medium text-white/80">Round-Trip</FormLabel>
+                  <FormControl>
+                    <Switch
+                      id="round-trip"
+                      checked={field.value}
+                      onCheckedChange={field.onChange}
+                    />
+                  </FormControl>
+                </FormItem>
+              )}
+            />
+          </div>
 
-            <div className="grid grid-cols-2 gap-4 lg:col-span-5">
-              <FormField
-                control={form.control}
-                name="pickupDate"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel className="text-foreground">Pick-up</FormLabel>
-                    <Popover>
-                      <PopoverTrigger asChild>
-                        <FormControl>
-                          <Button variant={"outline"} className={cn("w-full justify-start text-left font-normal bg-input",!field.value && "text-muted-foreground")}>
-                            <CalendarIcon className="mr-2 h-4 w-4" />
-                            {field.value ? format(field.value, "PPP") : <span>Pick a date</span>}
-                          </Button>
-                        </FormControl>
-                      </PopoverTrigger>
-                      <PopoverContent className="w-auto p-0" align="start">
-                        <Calendar mode="single" selected={field.value} onSelect={field.onChange} disabled={(date) => date < new Date(new Date().setHours(0,0,0,0))} initialFocus />
-                         <div className="p-2 border-t border-border">
-                          <FormField control={form.control} name="pickupTime" render={({ field: timeField }) => (<FormItem><Select onValueChange={timeField.onChange} defaultValue={timeField.value}><FormControl><SelectTrigger className="bg-input"><SelectValue /></SelectTrigger></FormControl><SelectContent>{timeOptions.map(time => <SelectItem key={`pickup-${time}`} value={time}>{time}</SelectItem>)}</SelectContent></Select></FormItem>)}/>
-                         </div>
-                      </PopoverContent>
-                    </Popover>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="dropoffDate"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel className="text-foreground">Drop-off</FormLabel>
-                    <Popover>
-                      <PopoverTrigger asChild>
-                        <FormControl>
-                          <Button variant={"outline"} className={cn("w-full justify-start text-left font-normal bg-input", !field.value && "text-muted-foreground")}>
-                            <CalendarIcon className="mr-2 h-4 w-4" />
-                            {field.value ? format(field.value, "PPP") : <span>Pick a date</span>}
-                          </Button>
-                        </FormControl>
-                      </PopoverTrigger>
-                      <PopoverContent className="w-auto p-0" align="start">
-                        <Calendar mode="single" selected={field.value} onSelect={field.onChange} disabled={(date) => date < form.getValues("pickupDate")} initialFocus />
-                        <div className="p-2 border-t border-border">
-                            <FormField control={form.control} name="dropoffTime" render={({ field: timeField }) => (<FormItem><Select onValueChange={timeField.onChange} defaultValue={timeField.value}><FormControl><SelectTrigger className="bg-input"><SelectValue /></SelectTrigger></FormControl><SelectContent>{timeOptions.map(time => <SelectItem key={`dropoff-${time}`} value={time}>{time}</SelectItem>)}</SelectContent></Select></FormItem>)}/>
-                        </div>
-                      </PopoverContent>
-                    </Popover>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-            </div>
-
-            <div className="flex items-center gap-4 lg:col-span-3">
-              <FormField
-                  control={form.control}
-                  name="returnInOtherCity"
-                  render={({ field }) => (
-                    <FormItem className="flex flex-row items-center space-x-2 space-y-0 pt-2.5">
+          <div className="grid grid-cols-1 items-end gap-4 md:grid-cols-2 lg:grid-cols-5">
+            <FormField
+              control={form.control}
+              name="departureLocation"
+              render={({ field }) => (
+                <FormItem className="lg:col-span-1">
+                  <FormLabel className="text-white/80">Departure</FormLabel>
+                  <div className="relative">
+                    <MapPin className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-primary" />
+                    <FormControl>
+                      <Input placeholder="City, Place" {...field} className="pl-9 bg-white/5 border-white/20 text-white placeholder:text-white/40 h-12" />
+                    </FormControl>
+                  </div>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+             <FormField
+              control={form.control}
+              name="returnLocation"
+              render={({ field }) => (
+                <FormItem className="lg:col-span-1">
+                  <FormLabel className="text-white/80">Return Location</FormLabel>
+                  <div className="relative">
+                    <MapPin className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-primary" />
+                    <FormControl>
+                      <Input placeholder="City, Place" {...field} className="pl-9 bg-white/5 border-white/20 text-white placeholder:text-white/40 h-12" disabled={roundTrip}/>
+                    </FormControl>
+                  </div>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+             <FormField
+              control={form.control}
+              name="pickupDate"
+              render={({ field }) => (
+                <FormItem className="lg:col-span-1">
+                  <FormLabel className="text-white/80">Pick-Up Time</FormLabel>
+                  <Popover>
+                    <PopoverTrigger asChild>
                       <FormControl>
-                        <Checkbox checked={field.value} onCheckedChange={field.onChange} className="border-foreground/50" id="return-city-checkbox"/>
+                        <Button variant={"outline"} className={cn("w-full justify-start text-left font-normal bg-white/5 border-white/20 text-white hover:bg-white/10 hover:text-white h-12", !field.value && "text-white/40")}>
+                          <CalendarIcon className="mr-2 h-4 w-4 text-primary" />
+                          {field.value ? format(field.value, "dd MMM yyyy") : <span>Pick a date</span>}
+                        </Button>
                       </FormControl>
-                      <label htmlFor="return-city-checkbox" className="text-sm font-medium leading-none text-foreground peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
-                        Return elsewhere
-                      </label>
-                    </FormItem>
-                  )}
-                />
-              <Button type="submit" size="lg" className="w-full h-10 bg-primary hover:bg-primary/90 text-primary-foreground text-base flex-grow font-bold">
-                <Search className="h-5 w-5 mr-2" />
-                Search
-              </Button>
-            </div>
+                    </PopoverTrigger>
+                    <PopoverContent className="w-auto p-0" align="start">
+                      <Calendar mode="single" selected={field.value} onSelect={field.onChange} disabled={(date) => date < new Date(new Date().setHours(0,0,0,0))} initialFocus />
+                    </PopoverContent>
+                  </Popover>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="returnDate"
+              render={({ field }) => (
+                <FormItem className="lg:col-span-1">
+                  <FormLabel className="text-white/80">Return Time</FormLabel>
+                   <Popover>
+                    <PopoverTrigger asChild>
+                      <FormControl>
+                        <Button variant={"outline"} className={cn("w-full justify-start text-left font-normal bg-white/5 border-white/20 text-white hover:bg-white/10 hover:text-white h-12", !field.value && "text-white/40")}>
+                          <CalendarIcon className="mr-2 h-4 w-4 text-primary" />
+                          {field.value ? format(field.value, "dd MMM yyyy") : <span>Pick a date</span>}
+                        </Button>
+                      </FormControl>
+                    </PopoverTrigger>
+                    <PopoverContent className="w-auto p-0" align="start">
+                      <Calendar mode="single" selected={field.value} onSelect={field.onChange} disabled={(date) => date < form.getValues("pickupDate")} initialFocus />
+                    </PopoverContent>
+                  </Popover>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <Button type="submit" size="lg" className="w-full h-12 bg-primary hover:bg-primary/90 text-black text-base font-bold shadow-[0_4px_20px_hsl(var(--primary)/0.4)] lg:col-span-1">
+              Book Now
+            </Button>
           </div>
         </form>
       </Form>
     </div>
   );
 }
+
+    
