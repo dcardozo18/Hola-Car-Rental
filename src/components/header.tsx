@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { Car, Globe, DollarSign, Menu, X } from "lucide-react";
-import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -51,8 +50,6 @@ export function Header() {
                     <DropdownMenuItem>EUR</DropdownMenuItem>
                 </DropdownMenuContent>
             </DropdownMenu>
-
-            <ThemeToggle />
           </div>
 
           <Button asChild className="hidden md:inline-flex bg-primary hover:bg-primary/90 text-black font-bold">
@@ -68,9 +65,6 @@ export function Header() {
             </SheetTrigger>
             <SheetContent side="right" className="w-[300px] sm:w-[400px] bg-background/80 backdrop-blur-lg border-l-border/20">
                 <nav className="flex flex-col gap-4 mt-8">
-                    <Link href="#featured-cars" className="block px-2 py-1 text-lg text-foreground hover:text-primary">Featured</Link>
-                    <Link href="#testimonials" className="block px-2 py-1 text-lg text-foreground hover:text-primary">Testimonials</Link>
-                    <Link href="#ai-recommendations" className="block px-2 py-1 text-lg text-foreground hover:text-primary">AI Planner</Link>
                 </nav>
             </SheetContent>
           </Sheet>

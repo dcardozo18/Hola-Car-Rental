@@ -15,41 +15,27 @@ const ThemeProviderContext = createContext<ThemeProviderState | undefined>(
 
 export function ThemeProvider({
   children,
-  defaultTheme = "dark", // Changed default to dark
+  defaultTheme = "dark",
   storageKey = "vite-ui-theme",
   ...props
 }: {
   children: React.ReactNode;
-  defaultTheme?: "system" | "light" | "dark";
+  defaultTheme?: "dark";
   storageKey?: string;
 }) {
-  const [theme, setTheme] = useState<Theme>(() => {
-    if (typeof window === 'undefined') {
-      return defaultTheme === 'dark' ? 'dark' : 'light';
-    }
-    return (localStorage.getItem(storageKey) as Theme) || (defaultTheme === 'dark' ? 'dark' : 'light');
-  });
+  const [theme, setTheme] = useState<Theme>("dark");
 
   useEffect(() => {
     const root = window.document.documentElement;
     root.classList.remove("light", "dark");
-    
-    let systemTheme: Theme = 'dark'; // Default system to dark
-    if(defaultTheme === 'system') {
-        systemTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-    }
-
-    const currentTheme = theme === 'system' ? systemTheme : theme;
-    root.classList.add(currentTheme);
-    localStorage.setItem(storageKey, currentTheme);
-
-  }, [theme, defaultTheme, storageKey]);
+    root.classList.add("dark");
+    localStorage.setItem(storageKey, "dark");
+  }, [storageKey]);
 
   const value = {
-    theme: theme,
-    setTheme: (theme: Theme) => {
-      localStorage.setItem(storageKey, theme);
-      setTheme(theme);
+    theme: "dark" as Theme,
+    setTheme: (newTheme: Theme) => {
+      // No-op to prevent theme changes
     },
   };
 
